@@ -15,7 +15,12 @@ jobs:
         working-directory: android
     steps:
       - name: Ambil kode
-        uses: actions/checkout@v4
+        working-directory: .
+        run: |
+          git init --object-format=sha256 -b main .
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin "${{ github.sha }}"
+          git checkout FETCH_HEAD
 
       - name: Pasang JDK 17
         uses: actions/setup-java@v4
