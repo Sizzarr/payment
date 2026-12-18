@@ -1,0 +1,23 @@
+{
+  "_catatan": "Aturan membaca nominal dari notifikasi. 'packages' = nama paket aplikasi Android (cek lewat Mode Deteksi di aplikasi pendamping). 'mustMatch' = notifikasi harus mengandung salah satu kata ini (uang MASUK). 'mustNotMatch' = abaikan kalau ada kata ini (uang KELUAR). 'amountRegex' = grup pertama berisi angka nominal. Sesuaikan dengan teks notifikasi asli di HP kamu.",
+  "rules": [
+    {
+      "name": "DANA / DANA Bisnis",
+      "packages": ["id.dana", "id.dana.business", "id.dana.bisnis"],
+      "mustMatch": ["terima", "diterima", "masuk", "received", "pembayaran qris", "berhasil menerima"],
+      "mustNotMatch": ["kirim ke", "transfer ke", "bayar ke", "kamu membayar", "top up", "tarik"],
+      "amountRegex": "(?:Rp\\.?|IDR)\\s?([0-9][0-9.,]*)"
+    },
+    {
+      "name": "Bank umum (BCA, BRI, Mandiri, BNI, dll.)",
+      "packages": [
+        "com.bca", "com.bca.mybca.omni.android",
+        "id.co.bri.brimo", "id.bmri.livin", "src.com.bni",
+        "com.btpn.dc", "id.co.bankbkemobile.digitalbank", "com.jago.digitalBanking"
+      ],
+      "mustMatch": ["masuk", "diterima", "kredit", "cr ", "qris", "transfer dari", "received"],
+      "mustNotMatch": ["keluar", "debit", "db ", "transfer ke", "pembayaran ke", "tarik tunai"],
+      "amountRegex": "(?:Rp\\.?|IDR)\\s?([0-9][0-9.,]*)"
+    }
+  ]
+}
